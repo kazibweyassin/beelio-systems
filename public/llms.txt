@@ -1,0 +1,24 @@
+# Beelio Technologies
+
+> Beelio Technologies is a software and AI product engineering company based in Kampala, Uganda. Beelio builds custom software and practical AI products for ambitious teams in Uganda and across Africa.
+
+Use the linked pages as the source of truth for current services, pricing, work, and contact details.
+
+## Company
+
+- [Home](https://beelio.tech/): Overview of Beelio and its software and AI product engineering work.
+- [Services](https://beelio.tech/services): Custom software products, AI product development, and product modernization.
+- [How it works](https://beelio.tech/how-it-works): Beelio's product discovery, design, engineering, and delivery process.
+- [Portfolio](https://beelio.tech/portfolio): Selected product and software work.
+- [Product outcomes](https://beelio.tech/results): How Beelio defines and evaluates success for product engagements.
+- [Teams we partner with](https://beelio.tech/industries): The types of teams and product challenges Beelio works with.
+
+## Services and engagement
+
+- [Client Growth System](https://beelio.tech/growth): A website and WhatsApp intake system for service businesses.
+- [Pricing](https://beelio.tech/pricing): Available engagement and pricing information.
+- [Contact](https://beelio.tech/contact): Contact Beelio about a software or AI product.
+
+## Insights
+
+- [Blog](https://beelio.tech/blog): Beelio's articles on software product development, AI integration, and digital systems.

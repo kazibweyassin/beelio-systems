@@ -152,21 +152,6 @@ export default function RootLayout({ children }) {
         },
       },
       {
-        '@type': 'LocalBusiness',
-        '@id': 'https://beelio.tech/#localbusiness',
-        name: 'Beelio Technologies',
-        url: 'https://beelio.tech',
-        image: 'https://beelio.tech/interface.jpg',
-        parentOrganization: {
-          '@id': 'https://beelio.tech/#organization',
-        },
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Kampala',
-          addressCountry: 'UG',
-        },
-      },
-      {
         '@type': 'WebSite',
         '@id': 'https://beelio.tech/#website',
         url: 'https://beelio.tech',

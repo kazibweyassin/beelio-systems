@@ -1,4 +1,5 @@
 import { pageMetadata } from '@/lib/seo';
+import { getAllPosts } from '@/lib/blog';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 
@@ -24,6 +25,8 @@ const pages = [
 ];
 
 export default function SiteMapPage() {
+  const posts = getAllPosts();
+
   return (
     <main>
       <Header />
@@ -34,6 +37,16 @@ export default function SiteMapPage() {
             <li key={page.href}>
               <a href={page.href} className="hover:underline text-electric">
                 {page.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2 className="mt-12 text-2xl font-semibold">Blog articles</h2>
+        <ul className="mt-6 space-y-4 text-lg">
+          {posts.map((post) => (
+            <li key={post.slug}>
+              <a href={`/blog/${post.slug}`} className="hover:underline text-electric">
+                {post.title}
               </a>
             </li>
           ))}
