@@ -1,189 +1,59 @@
-# Beelio Technologies
+# Beelio Systems
 
-AI Software and FinTech platform development for emerging markets. This repository contains the public-facing website.
+The repository contains Beelio Technologies' public website and two related, separately run projects:
 
-## Repository Overview
+- The root project is the production-facing website, built with Next.js 14.
+- [`whatsapp-bot`](./whatsapp-bot) is a standalone Express service for the WhatsApp Business Cloud API.
+- [`beeflow`](./beeflow) is an independent Next.js app and is not part of the root website build.
 
-This is the Next.js website for Beelio Technologies, positioned as an AI Software & FinTech development company. The site has been repositioned from a "WhatsApp automation for African SMEs" brand to an enterprise-grade AI and financial technology development company.
+## Website quick start
 
-For current website positioning, see [app/page.js](app/page.js) and the components in `/components`.
+Requirements: Node.js and npm.
 
-## Quick Start
-
-### 1. Install Dependencies
 ```bash
-# Frontend
-npm install
-
-# Backend
-cd backend
-npm install
-```
-
-### 2. Environment Setup
-```bash
-# Backend
-cd backend
-cp .env.example .env
-# Edit .env with your credentials
-```
-
-### 3. Database Setup
-```bash
-# Start MongoDB
-mongod
-
-# Seed database
-npm run seed
-```
-
-### 4. Start Services
-```bash
-# Terminal 1 - Backend
-cd backend
-npm run dev
-
-# Terminal 2 - Frontend  
+npm ci
 npm run dev
 ```
 
-## Project Structure
+The website is available at `http://localhost:3000`. To create and run a production build:
 
-```
-beelio-systems/
-├── app/                         # Next.js App Router
-│   ├── layout.js               # Root layout with metadata
-│   ├── page.js                 # Homepage
-│   ├── contact/                # Contact page
-│   ├── pricing/                # Pricing page
-│   ├── services/               # Services page
-│   ├── industries/             # Industries page
-│   ├── how-it-works/           # Process page
-│   ├── results/                # Results & case studies
-│   ├── portfolio/              # Case studies
-│   ├── why-beelio-global/      # Why Beelio page
-│   ├── blog/                   # Blog posts
-│   ├── head.js                 # Metadata
-│   └── api/
-│       └── whatsapp.js         # WhatsApp webhook (legacy)
-├── components/                 # React components
-│   ├── Hero.js                 # Homepage hero
-│   ├── Solution.js             # Services section
-│   ├── Industries.js           # Industries section
-│   ├── CompanySnapshot.js      # About section
-│   ├── Pricing.js              # Pricing section
-│   ├── HowItWorks.js           # Process section
-│   ├── Portfolio.js            # Case studies
-│   ├── CTASection.js           # CTA section
-│   ├── FAQ.js                  # FAQ section
-│   ├── Header.js               # Navigation
-│   ├── Footer.js               # Footer
-│   ├── WhyBeelio.js            # Differentiators
-│   ├── Problem.js              # Problem statement
-│   ├── Chatbot.js              # Chatbot widget
-│   └── Layout.js               # Page wrapper
-├── lib/                        # Utilities
-├── public/                     # Static assets
-├── beeflow/                    # Separate Next.js project
-├── whatsapp-bot/               # Legacy WhatsApp bot (can be removed)
-└── styles/                     # Global styles
+```bash
+npm run build
+npm run start
 ```
 
-## Current Website Positioning
+## Optional API proxy
 
-**Brand:** Beelio Technologies — AI Software & FinTech Development for Emerging Markets
+The root website can proxy `/api/*` and `/webhook/*` requests to a separately hosted backend. Rewrites are disabled unless `API_BACKEND_URL` is set. Add this to `.env.local` when a backend is available:
 
-**Key Services:**
-- AI-Powered Software & FinTech Platforms
-- Enterprise Business Automation
-- Custom Software Development
-- Customer & Support Automation
-
-**Target Audience:**
-- FinTech companies and digital finance platforms
-- Banking and microfinance institutions
-- Enterprise and corporate teams
-- Healthcare technology providers
-- Logistics and supply chain operators
-- Government and public sector programs
-
-**Engagement Model:**
-- Consultation-led sales approach
-- Project-based builds (from $2,500)
-- Retainer engagements (from $1,500/month)
-- Enterprise custom quotes
-
-## Recent Repositioning (May 2026)
-
-The website was repositioned from "WhatsApp automation for African SMEs" to "AI Software & FinTech Development for Emerging Markets." All homepage copy, services, industries, pricing, and metadata have been updated to reflect this new positioning.
-
-Legacy references to WhatsApp-first messaging, salon/restaurant/retail industry focus, and low-price subscription models have been removed from the public-facing site.
-
-## MongoDB Schemas
-
-### Conversation
-```javascript
-{
-  customerPhone: String,
-  customerName: String,
-  status: ['active', 'booked', 'completed'],
-  currentStep: String,
-  messages: [{
-    type: ['text', 'button', 'list'],
-    content: String,
-    sender: ['customer', 'bot'],
-    timestamp: Date
-  }],
-  bookingId: ObjectId,
-  salonId: ObjectId
-}
+```dotenv
+API_BACKEND_URL=http://localhost:5000
 ```
 
-### Booking
-```javascript
-{
-  customerPhone: String,
-  customerName: String,
-  service: ['haircut', 'color', 'styling', 'treatment', 'beard-trim'],
-  date: Date,
-  time: String,
-  duration: Number,
-  price: Number,
-  status: ['pending', 'confirmed', 'cancelled', 'completed'],
-  salonId: ObjectId
-}
+The value is the backend origin only (no `/api` or `/webhook` suffix). Restart the Next.js server after changing it during development; rebuild and redeploy after changing it for production. The standalone `whatsapp-bot` service is not automatically used as this proxy; it listens on its own configured `PORT`.
+
+## WhatsApp bot
+
+Run this service separately from the website:
+
+```bash
+cd whatsapp-bot
+npm ci
+npm start
 ```
 
-## Twilio Setup
+Create a local `.env` from `.env.example` and configure the WhatsApp Business Cloud API credentials and webhook verification token before running it. Do not commit credentials.
 
-1. Create Twilio account
-2. Get WhatsApp Sandbox credentials
-3. Update `.env` with:
-   - `TWILIO_ACCOUNT_SID`
-   - `TWILIO_AUTH_TOKEN` 
-   - `TWILIO_PHONE_NUMBER`
-4. Configure webhook URL: `https://your-domain.com/webhook`
+## Repository map
 
-## Deployment
+```text
+app/                 Root website routes, metadata, and static site handlers
+components/          Website sections and shared UI
+lib/                 SEO, blog, and schema helpers
+pages/dashboard/     Legacy Pages Router dashboard
+public/              Website assets
+whatsapp-bot/        Standalone Express WhatsApp bot
+beeflow/             Independent Next.js application
+```
 
-### Backend (Render/Railway)
-- Node.js environment
-- MongoDB add-on
-- Environment variables set
-
-### Frontend (Vercel/Netlify)
-- Static Next.js build
-- API rewrites to backend
-
-## Development Notes
-
-- In-memory session store (upgrade to Redis for production)
-- Basic authentication (add JWT for production)
-- No rate limiting on webhook (add for production)
-- Single salon support (multi-tenant for V2)
-
-## MVP Timeline: 2-3 Weeks ✅
-
-- Week 1: Backend API, MongoDB schemas, Twilio integration
-- Week 2: Conversation flow, booking logic, dashboard UI
-- Week 3: Testing, deployment, demo preparation
+The root website currently has `dev`, `build`, and `start` npm scripts. The production build also performs Next.js lint and type validation.

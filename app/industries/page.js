@@ -7,18 +7,15 @@ import Footer from '../../components/Footer';
 import Chatbot from '../../components/Chatbot';
 
 export const metadata = pageMetadata({
-  title: 'Industries We Serve — FinTech, Banking & Enterprise Software',
+  title: 'Teams We Partner With | Software & AI Product Engineering',
   description:
-    'We build software for FinTech companies, banking institutions, enterprises, healthcare, logistics, and government. Sector-specific software solutions for regulated industries.',
+    'Beelio partners with product founders, growing product teams, and organizations building custom software or exploring practical AI.',
   path: '/industries',
   keywords: [
-    'FinTech software',
-    'banking software solutions',
-    'enterprise software development',
-    'healthcare software',
-    'logistics software',
-    'government software solutions',
-    'financial services software',
+    'software product engineering teams',
+    'custom software development partner',
+    'AI product development partner',
+    'software development company Uganda',
   ],
 });
 
@@ -32,9 +29,14 @@ export default function IndustriesPage() {
         ])}
       />
       <Header />
-      <div className="pt-24 pb-4 bg-[#0a1020] text-center">
-        <p className="text-white/30 text-xs uppercase tracking-widest mb-2">Who we build for</p>
-        <h1 className="text-3xl md:text-5xl font-bold text-white">Industries and sectors we serve</h1>
+      <div className="bg-[#080e1a] px-4 pb-8 pt-36 text-center">
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-electric">Who we partner with</p>
+        <h1 className="mx-auto max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
+          Product challenges across industries.
+        </h1>
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/55 md:text-lg">
+          We focus on the product, users, and problem, not a single vertical.
+        </p>
       </div>
       <Industries />
       <CTASection />

@@ -11,23 +11,20 @@ export const metadata = {
   metadataBase: new URL('https://beelio.tech'),
 
   title: {
-    default: 'Beelio Technologies | AI Software & FinTech Development',
+    default: 'Beelio Technologies | Software & AI Product Engineering',
     template: '%s | Beelio Technologies',
   },
 
   description:
-    'Beelio Technologies builds AI-powered software and FinTech platforms for emerging markets. Custom intelligent systems, financial infrastructure, and enterprise automation.',
+    'Beelio is a product engineering company building custom software and practical AI products for ambitious teams, from Kampala and across Africa.',
 
   keywords: [
-    'AI software',
-    'FinTech development',
-    'emerging markets',
-    'financial technology Africa',
-    'AI agents',
-    'enterprise software',
+    'software product engineering',
     'custom software development',
-    'business automation',
-    'financial infrastructure',
+    'AI product development',
+    'software development company Uganda',
+    'software development Africa',
+    'AI integration',
     'Beelio Technologies',
   ],
 
@@ -72,9 +69,9 @@ export const metadata = {
   },
 
   openGraph: {
-    title: 'Beelio Technologies | AI Software & FinTech Development',
+    title: 'Beelio Technologies | Software & AI Product Engineering',
     description:
-      'Beelio Technologies builds AI-powered software and FinTech platforms for emerging markets.',
+      'Custom software and practical AI products for ambitious teams.',
     url: '/',
     siteName: 'Beelio Technologies',
     images: [
@@ -82,7 +79,7 @@ export const metadata = {
         url: '/interface.jpg',
         width: 1200,
         height: 630,
-        alt: 'Beelio Technologies AI software and FinTech development',
+        alt: 'Beelio Technologies software and AI product engineering',
       },
     ],
     locale: 'en_GB',
@@ -91,9 +88,9 @@ export const metadata = {
 
   twitter: {
     card: 'summary_large_image',
-    title: 'Beelio Technologies | AI Software & FinTech Development',
+    title: 'Beelio Technologies | Software & AI Product Engineering',
     description:
-      'AI-powered software, FinTech platforms, and enterprise automation for emerging markets.',
+      'Custom software and practical AI products for ambitious teams.',
     images: ['/interface.jpg'],
     creator: '@beeliotech',
   },
@@ -123,7 +120,7 @@ export default function RootLayout({ children }) {
         logo: 'https://beelio.tech/favicon-32x32.png',
         image: 'https://beelio.tech/interface.jpg',
         description:
-          'Beelio Technologies builds AI-powered software and FinTech platforms for emerging markets.',
+          'Beelio is a product engineering company building custom software and practical AI products for ambitious teams.',
         foundingDate: '2023',
         founder: {
           '@type': 'Person',

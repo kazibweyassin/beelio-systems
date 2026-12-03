@@ -128,15 +128,16 @@ export default function BlogPostPage({ params }) {
             ))}
           </article>
 
-          <div className="mt-16 bg-[#0d1526] border border-white/8 rounded-2xl p-8 text-center">
+          <div className="mt-16 rounded-2xl border border-white/8 bg-[#0d1526] p-8 text-center">
             <p className="text-white/40 text-sm uppercase tracking-widest font-semibold mb-3">
-              Ready to automate?
+              Planning a product?
             </p>
             <h3 className="text-xl md:text-2xl font-bold text-white mb-3">
-              Talk to Beelio today
+              Talk through your idea with Beelio
             </h3>
             <p className="text-white/55 mb-6 max-w-md mx-auto">
-              Free 15-minute consultation. We map your workflow and tell you exactly what we would build and what it would cost.
+              Share what you are trying to build or improve, and we can discuss
+              the right next step.
             </p>
             <a
               href="https://wa.me/256786367460"

@@ -2,88 +2,80 @@
 
 import { motion } from "framer-motion";
 
-const industries = [
-  { title: "FinTech & Digital Finance" },
-  { title: "Banking & Microfinance" },
-  { title: "Enterprise & Corporate" },
-  { title: "Healthcare Technology" },
-  { title: "Logistics & Supply Chain" },
+const teams = [
   {
-    title: "Government & Public Sector",
+    title: "Product founders",
     description:
-      "Digital service delivery, workflow automation, and reporting platforms for public institutions and large-scale programs.",
+      "Turn a product idea into a clear scope, first release, and technical foundation.",
+  },
+  {
+    title: "Growing product teams",
+    description:
+      "Extend delivery capacity, add capabilities, or move a product into its next stage.",
+  },
+  {
+    title: "Teams with manual workflows",
+    description:
+      "Connect tools and build software around processes that have outgrown spreadsheets.",
+  },
+  {
+    title: "Organizations modernizing software",
+    description:
+      "Improve an existing platform without replacing the parts that still work.",
+  },
+  {
+    title: "Teams exploring AI",
+    description:
+      "Identify practical AI opportunities and integrate them with product and data constraints in mind.",
+  },
+  {
+    title: "Technical teams needing a partner",
+    description:
+      "Collaborate on product design, engineering, integrations, and ongoing development.",
   },
 ];
 
 export default function Industries() {
   return (
-    <section id="industries" className="py-20 bg-[#0a1020] text-white">
-      <div className="max-w-5xl mx-auto px-4">
+    <section id="industries" className="bg-[#0a1020] px-4 py-20 text-white md:py-24">
+      <div className="mx-auto max-w-7xl">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          transition={{ duration: 0.45 }}
+          className="mb-12 max-w-3xl"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
-            We work with
-            <br />
-            <span className="text-electric">these industries</span>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-electric">
+            Who we work with
+          </p>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+            The right fit is defined by the problem, not the industry.
           </h2>
-          <p className="text-white/50 max-w-xl mx-auto text-base">
-            Our systems are built for institutions and scaling businesses that need reliable software, financial infrastructure, and operational clarity.
+          <p className="mt-5 max-w-2xl text-base leading-7 text-white/55">
+            We partner with teams that have a meaningful product or workflow
+            challenge and are ready to shape a practical next step.
           </p>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-12 rounded-2xl overflow-hidden border border-white/5 shadow-xl"
-        >
-          <img
-            src="/restuarant.jpg"
-            alt="Enterprise systems for emerging markets"
-            className="w-full h-56 md:h-64 object-cover"
-          />
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {industries.map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {teams.map((team, index) => (
+            <motion.article
+              key={team.title}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-[#0d1526] rounded-xl p-6 border border-white/5 text-center text-electric font-medium"
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+              className="border-t border-white/15 py-6"
             >
-              <div>{item.title}</div>
-              {item.description ? (
-                <p className="mt-3 text-sm leading-relaxed text-white/60 font-normal">
-                  {item.description}
-                </p>
-              ) : null}
-            </motion.div>
+              <p className="font-mono text-xs text-electric">0{index + 1}</p>
+              <h3 className="mt-4 text-lg font-semibold">{team.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-white/50">
+                {team.description}
+              </p>
+            </motion.article>
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="text-center mt-12"
-        >
-          <a
-            href="/contact"
-            className="inline-block bg-electric text-[#0a1020] font-semibold px-8 py-3 rounded-full hover:bg-electric/90 transition-colors duration-200"
-          >
-            Book a Consultation
-          </a>
-        </motion.div>
       </div>
     </section>
   );

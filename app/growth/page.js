@@ -1,12 +1,11 @@
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
+import GrowthPageClient from '@/components/GrowthPageClient';
 import Header from '../../components/Header';
-import Growth from '../../components/Growth';
 import Footer from '../../components/Footer';
-import Chatbot from '../../components/Chatbot';
 
 export const metadata = pageMetadata({
-  title: 'Client Growth System — Website + WhatsApp Intake',
+  title: 'Client Growth System | Website + WhatsApp Intake',
   description:
     'A professional website connected to WhatsApp intake, automated FAQs, and consultation booking. Typical delivery in 7 days. Packages from UGX 1.2m.',
   path: '/growth',
@@ -98,7 +97,7 @@ const growthOfferSchema = {
 
 export default function GrowthPage() {
   return (
-    <main>
+    <>
       <JsonLd
         data={[
           growthFaqSchema,
@@ -110,9 +109,8 @@ export default function GrowthPage() {
         ]}
       />
       <Header />
-      <Growth />
+      <GrowthPageClient />
       <Footer />
-      <Chatbot />
-    </main>
+    </>
   );
 }

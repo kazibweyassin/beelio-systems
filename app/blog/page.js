@@ -7,14 +7,14 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export const metadata = pageMetadata({
-  title: 'Blog — AI Software & FinTech Insights',
+  title: 'Ideas on Software & AI Product Development',
   description:
-    'Practical articles on AI software engineering, FinTech platforms, enterprise automation, and intelligent systems for emerging markets.',
+    'Ideas from Beelio on software product development, AI integration, and building digital systems.',
   path: '/blog',
   keywords: [
     'AI software blog',
-    'FinTech insights',
-    'enterprise automation articles',
+    'AI product development insights',
+    'software product engineering',
     'software development Africa',
     'emerging markets technology',
   ],
@@ -53,10 +53,10 @@ export default function BlogPage() {
             Beelio Blog
           </p>
           <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-4">
-            Engineering insights for <span className="text-white/80">emerging markets</span>
+            Ideas on <span className="text-white/80">software and AI products</span>
           </h1>
           <p className="text-white/60 text-lg max-w-2xl mx-auto">
-            Practical articles on AI software, FinTech platforms, enterprise automation, and business systems. Written for decision-makers.
+            Notes and practical perspectives on software product development, AI integration, and digital systems.
           </p>
         </section>
 

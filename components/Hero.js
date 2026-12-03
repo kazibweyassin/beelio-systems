@@ -1,210 +1,125 @@
-"use client";
+import Link from "next/link";
+import { ArrowDownRight, ArrowUpRight, Blocks, Braces, Sparkles } from "lucide-react";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { MessageSquare, MessageCircle, Globe, Phone, Sparkles } from "lucide-react";
-
-const headlines = [
-  {
-    heading: (
-      <>
-        AI Software & FinTech Development
-        <span className="text-electric"> for Emerging Markets</span>
-      </>
-    ),
-    sub: "We build intelligent financial systems, AI-powered platforms, and custom enterprise software for FinTech companies and scaling businesses across Africa and beyond.",
-  },
-  {
-    heading: (
-      <>
-        Built for complex systems
-        <span className="text-electric">, not templates</span>
-      </>
-    ),
-    sub: "We map your operating model first, then design the automation, reporting, integrations, and controls around how your team actually works.",
-  },
-  {
-    heading: (
-      <>
-        Enterprise software
-        <span className="text-electric"> with AI built in</span>
-      </>
-    ),
-    sub: "From AI agents to payment infrastructure and operations platforms, we build systems that are clear, robust, and easy to maintain.",
-  },
-  {
-    heading: (
-      <>
-        A technical partner
-        <span className="text-electric"> for regulated growth</span>
-      </>
-    ),
-    sub: "Beelio focuses on delivery, architectural clarity, and support after launch.",
-  },
+const steps = [
+  { number: "01", label: "Shape the product", icon: Blocks },
+  { number: "02", label: "Design the experience", icon: Sparkles },
+  { number: "03", label: "Build for production", icon: Braces },
 ];
 
 export default function Hero() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIndex((i) => (i + 1) % headlines.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const current = headlines[index];
-
   return (
-    <section id="hero" className="min-h-screen bg-[#0a1020] text-white px-4 py-28 md:py-32 relative overflow-hidden">
-      
-      {/* Glow */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-electric/5 blur-[140px] pointer-events-none" />
+    <section className="relative overflow-hidden bg-[#080e1a] px-4 pb-20 pt-32 text-white md:pb-28 md:pt-40">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-electric/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/3 h-px w-2/3 bg-gradient-to-r from-transparent via-electric/30 to-transparent"
+      />
 
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
-
-        {/* ── LEFT: copy ── */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }} 
-          transition={{ duration: 0.8 }}
-          className="flex-1 z-10"
-        >
-          {/* Vision line */}
-          <p className="text-white/30 text-xs uppercase tracking-widest mb-3 font-medium">
-            AI software, FinTech platforms, and custom enterprise systems
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+        <div>
+          <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-electric">
+            <span className="h-px w-8 bg-electric" />
+            Software product engineering
           </p>
-
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-white/5 border border-electric/20 rounded-full px-4 py-1 text-xs text-electric mb-6">
-            <span className="w-2 h-2 rounded-full bg-electric animate-pulse" />
-            Emerging Markets Expertise | Enterprise Grade
-          </div>
-
-
-          <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight min-h-[120px] md:min-h-[140px]">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={index}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.45 }}
-                className="block"
-              >
-                {current.heading}
-              </motion.span>
-            </AnimatePresence>
+          <h1 className="max-w-3xl text-5xl font-semibold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">
+            From bold idea to{" "}
+            <span className="text-electric">software in production.</span>
           </h1>
-
-          {/* New value proposition line */}
-          <div className="text-lg md:text-xl font-semibold text-electric mb-4">
-            Build intelligent systems that improve operations, controls, and delivery.
-          </div>
-
-          <div className="text-base md:text-lg mb-8 text-white/60 leading-relaxed max-w-lg min-h-[64px]">
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={index + "-sub"}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.4, delay: 0.1 }}
-              >
-                {current.sub}
-              </motion.p>
-            </AnimatePresence>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4">
-            <a
-              href="#services"
-              className="inline-block bg-electric text-[#0a1020] font-semibold px-8 py-3 rounded-full shadow-lg hover:bg-electric/90 transition-colors duration-200 text-center"
-            >
-              See What We Build
-            </a>
-            <a
-              href="/contact"
-              className="inline-block border border-white/20 text-white px-8 py-3 rounded-full hover:border-electric hover:text-electric transition-colors duration-200 text-center"
-            >
-              Book a Consultation
-            </a>
-          </div>
-
-          {/* Trust line */}
-          <p className="mt-4 text-xs md:text-sm text-white/40">
-            Founded and led from Kampala for clients across Africa and international markets.
+          <p className="mt-7 max-w-2xl text-lg leading-8 text-white/65 md:text-xl">
+            Beelio helps ambitious teams shape, build, and evolve custom digital
+            products, and integrate AI where it solves a real problem.
           </p>
 
-          {/* Channel pills */}
-          <div className="flex flex-wrap gap-2 mt-7">
-            {[
-              { label: 'AI Agents', icon: MessageCircle,  iconColor: 'text-[#25D366]' },
-              { label: 'Platforms', icon: MessageSquare,  iconColor: 'text-blue-400'  },
-              { label: 'Web',       icon: Globe,          iconColor: 'text-purple-400'},
-              { label: 'Voice',     icon: Phone,          iconColor: 'text-orange-400'},
-              { label: 'Custom',    icon: Sparkles,       iconColor: 'text-pink-400'  },
-            ].map((ch) => (
-              <span
-                key={ch.label}
-                className="inline-flex items-center gap-2 bg-[#111827] border border-white/8 rounded-full px-4 py-1.5 text-xs font-medium text-white/80 hover:border-white/20 transition-colors duration-200"
-              >
-                <ch.icon size={13} className={ch.iconColor} />
-                {ch.label}
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-electric px-6 py-3.5 text-sm font-semibold text-[#07111c] transition-colors hover:bg-white"
+            >
+              Start a project
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-electric/60 hover:text-electric"
+            >
+              Explore our capabilities
+              <ArrowDownRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <p className="mt-8 text-sm text-white/45">
+            Kampala-led team <span className="mx-2 text-electric/70">/</span>
+            Working with teams in Africa and beyond
+          </p>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-xl">
+          <div
+            aria-hidden="true"
+            className="absolute -inset-5 rounded-[2rem] border border-electric/10"
+          />
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0d1728] shadow-2xl shadow-black/30">
+            <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/40">
+                  Product engineering
+                </p>
+                <p className="mt-1 text-sm font-medium text-white/85">
+                  One connected build
+                </p>
+              </div>
+              <span className="flex items-center gap-2 rounded-full border border-electric/20 bg-electric/5 px-3 py-1.5 text-xs text-electric">
+                <span className="h-1.5 w-1.5 rounded-full bg-electric" />
+                Idea to production
               </span>
-            ))}
-          </div>
-
-          {/* Slide dots */}
-          <div className="flex gap-2 mt-5">
-            {headlines.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setIndex(i)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  i === index ? "bg-electric w-5" : "bg-white/20"
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Credibility bar */}
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/10 pt-8">
-            <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-              <p className="text-white font-semibold text-sm">Custom-built systems</p>
-              <p className="text-white/40 text-xs mt-1">Designed around your workflow, not a template.</p>
             </div>
-            <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-              <p className="text-white font-semibold text-sm">Emerging markets focus</p>
-              <p className="text-white/40 text-xs mt-1">Built for financial infrastructure, enterprise workflows, and scale.</p>
-            </div>
-            <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-              <p className="text-white font-semibold text-sm">Support after launch</p>
-              <p className="text-white/40 text-xs mt-1">We stay reachable and help after go-live.</p>
-            </div>
-          </div>
-        </motion.div>
 
-        {/* ── RIGHT: demo screenshot ── */}
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.2 }}
-          className="flex-1 z-10 w-full"
-        >
-          <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-            <img
-              src="/recover.svg"
-              alt="Beelio automation interface in action"
-              className="w-full h-auto object-cover"
-            />
-            {/* overlay label */}
-            <div className="absolute bottom-4 left-4 bg-[#0a1020]/80 backdrop-blur-sm border border-electric/20 rounded-lg px-3 py-2 text-xs text-electric">
-              Live enterprise software dashboard
+            <div className="space-y-3 p-5 sm:p-7">
+              {steps.map(({ number, label, icon: Icon }, index) => (
+                <div
+                  key={number}
+                  className={`flex items-center gap-4 rounded-2xl border p-4 sm:p-5 ${
+                    index === 2
+                      ? "border-electric/30 bg-electric/[0.07]"
+                      : "border-white/[0.07] bg-white/[0.025]"
+                  }`}
+                >
+                  <span className="font-mono text-xs text-electric/70">{number}</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.06] text-electric">
+                    <Icon size={19} aria-hidden="true" />
+                  </span>
+                  <span className="flex-1 text-sm font-medium text-white/85 sm:text-base">
+                    {label}
+                  </span>
+                  <ArrowUpRight
+                    size={16}
+                    className="text-white/25"
+                    aria-hidden="true"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-2 border-t border-white/10">
+              <div className="border-r border-white/10 px-5 py-4 sm:px-7">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">
+                  Core
+                </p>
+                <p className="mt-1 text-sm text-white/75">Custom software</p>
+              </div>
+              <div className="px-5 py-4 sm:px-7">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">
+                  Applied
+                </p>
+                <p className="mt-1 text-sm text-white/75">AI where it fits</p>
+              </div>
             </div>
           </div>
-        </motion.div>
-
+        </div>
       </div>
     </section>
   );

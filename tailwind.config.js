@@ -9,8 +9,7 @@ module.exports = {
     extend: {
       colors: {
         navy: '#0a1020',
-        // primary highlight colour – feel free to change to whatever you like
-        electric: '#f1e9e8',      // coral (was #00e6fe cyan)
+        electric: '#5ed3ff',
         accent: '#00ff99',
       },
       fontFamily: {

@@ -1,18 +1,20 @@
 /** @type {import('next').NextConfig} */
+const apiBackendUrl = process.env.API_BACKEND_URL?.replace(/\/+$/, '');
+
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
   async rewrites() {
+    if (!apiBackendUrl) return [];
+
     return [
-      // API proxy to backend
       {
         source: '/api/:path*',
-        destination: 'http://localhost:5000/api/:path*',
+        destination: `${apiBackendUrl}/api/:path*`,
       },
-      // Webhook proxy to backend
       {
         source: '/webhook/:path*',
-        destination: 'http://localhost:5000/webhook/:path*',
+        destination: `${apiBackendUrl}/webhook/:path*`,
       },
     ];
   },

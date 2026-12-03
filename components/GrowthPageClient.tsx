@@ -10,7 +10,6 @@ import {
   ArrowRight,
   MapPin,
 } from "lucide-react";
-import Hero from "@/components/Hero";
 const WHATSAPP_NUMBER = "256786367460";
 
 const whatsappUrl = (
@@ -155,7 +154,7 @@ const faqs = [
 ];
 
 function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
-  // Kept as a bespoke SVG rather than lucide's generic MessageCircle —
+  // Kept as a bespoke SVG rather than lucide's generic MessageCircle -
   // this is a WhatsApp-specific funnel, so the mark should read as WhatsApp
   // at a glance, not as a generic chat icon.
   return (
@@ -179,7 +178,7 @@ function NewTabHint() {
   return <span className="sr-only"> (opens in a new tab)</span>;
 }
 
-// Shared pill button — every primary CTA on the page uses this exact
+// Shared pill button - every primary CTA on the page uses this exact
 // treatment so the "what do I click" pattern stays consistent end to end.
 function PrimaryButton({
   href,
@@ -206,7 +205,7 @@ function PrimaryButton({
 export default function GrowthPageClient() {
   return (
     <main className="bg-[#080e1a] text-white">
-      {/* Mobile floating WhatsApp CTA — this is a WhatsApp-first funnel, so
+      {/* Mobile floating WhatsApp CTA - this is a WhatsApp-first funnel, so
           on small screens the primary action stays reachable without
           scrolling back up. */}
       
@@ -254,7 +253,7 @@ export default function GrowthPageClient() {
             </div>
           </motion.div>
 
-          {/* WhatsApp preview card — one restrained visual instead of a
+          {/* WhatsApp preview card - one restrained visual instead of a
               layered mockup collage, in keeping with the rest of the site. */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -496,7 +495,7 @@ export default function GrowthPageClient() {
         </div>
       </section>
 
-      {/* Process — same numbered-circle + icon + connecting-line pattern as HowItWorks */}
+      {/* Process - same numbered-circle + icon + connecting-line pattern as HowItWorks */}
       <section className="py-20 bg-[#0a1020]">
         <div className="max-w-5xl mx-auto px-4">
           <motion.div

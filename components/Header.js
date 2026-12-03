@@ -1,113 +1,119 @@
 "use client";
+
 import { useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { X, Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "Results", href: "/results" },
-  // Shortened from "Why Beelio Global" — that's fine as a page title, but
-  // at nav width it was one of the main things forcing everything to
-  // crowd or wrap. The href/page itself is untouched.
-  { label: "Why Us", href: "/why-beelio-global" },
-  { label: "Industries", href: "/industries" },
-  { label: "Growth", href: "/growth" },
-  { label: "How It Works", href: "/how-it-works" },
-  // Removed: duplicate "Growth" entry (same href appeared twice — beyond
-  // crowding the bar, two links sharing key={link.href} will also throw
-  // a React key-collision warning).
-  // Note: "Contact" and "Book a Consultation" both go to /contact right
-  // now — kept both since removing one is a content call, but that's
-  // worth a look too if you want to trim further.
-  { label: "Contact", href: "/contact" },
+  { label: "Work", href: "/portfolio" },
+  { label: "Process", href: "/how-it-works" },
+  { label: "Why Beelio", href: "/why-beelio-global" },
+  { label: "Pricing", href: "/pricing" },
 ];
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
-  const isActive = (href) => {
-    if (href === "/") return pathname === "/";
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
+  const isActive = (href) =>
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="fixed top-0 left-0 w-full bg-[#0a1020]/90 backdrop-blur-sm z-50 border-b border-white/5">
-      <nav className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-
-        {/* Logo */}
-        <a href="/" className="flex items-center gap-2 shrink-0">
-          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" className="text-electric">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-[#080e1a]/90 text-white backdrop-blur-xl">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4"
+      >
+        <Link
+          href="/"
+          aria-label="Beelio home"
+          className="flex shrink-0 items-center gap-2.5"
+          onClick={() => setIsOpen(false)}
+        >
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+            className="text-electric"
+          >
             <polygon
               points="16,2 30,9 30,23 16,30 2,23 2,9"
               fill="currentColor"
-              opacity="0.7"
+              opacity="0.85"
             />
           </svg>
-          <span className="font-bold text-electric text-lg tracking-tight">
-            Beelio
-          </span>
-        </a>
+          <span className="text-lg font-bold tracking-tight text-white">Beelio</span>
+        </Link>
 
-        {/* Desktop Nav — switches on at lg, not md, so 7 links + CTA never
-            have to squeeze into a tablet-width bar */}
-        <div className="hidden lg:flex items-center gap-5 text-sm text-white/70 whitespace-nowrap">
+        <div className="hidden items-center gap-7 text-sm lg:flex">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={`transition-colors duration-200 ${
-                isActive(link.href) ? "text-electric font-medium" : "hover:text-electric"
+              className={`transition-colors ${
+                isActive(link.href)
+                  ? "text-electric"
+                  : "text-white/65 hover:text-white"
               }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
 
-        {/* Desktop CTA */}
-        <a
+        <Link
           href="/contact"
-          className="hidden lg:inline-block bg-electric text-[#0a1020] font-semibold px-4 py-2 rounded-full text-xs hover:bg-electric/90 transition-colors duration-200 shrink-0"
+          className="hidden items-center rounded-full bg-electric px-5 py-2.5 text-sm font-semibold text-[#07111c] transition-colors hover:bg-white lg:inline-flex"
         >
-          Book a Consultation
-        </a>
+          Start a project
+        </Link>
 
-        {/* Menu Toggle — now the fallback below lg, not just below md */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden text-white/70 hover:text-electric transition-colors"
-          aria-label="Toggle menu"
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/75 transition-colors hover:border-electric/40 hover:text-electric lg:hidden"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
         >
-          {isOpen ? <X size={22} /> : <Menu size={22} />}
+          {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
       </nav>
 
-      {/* Mobile / tablet Menu */}
       {isOpen && (
-        <div className="lg:hidden bg-[#0a1020] border-t border-white/5 px-4 py-4 flex flex-col gap-4">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+        <div
+          id="mobile-navigation"
+          className="border-t border-white/[0.08] bg-[#080e1a] px-4 pb-5 pt-3 lg:hidden"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`border-b border-white/[0.06] py-3.5 text-sm transition-colors ${
+                  isActive(link.href)
+                    ? "text-electric"
+                    : "text-white/70 hover:text-white"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/contact"
               onClick={() => setIsOpen(false)}
-              aria-current={isActive(link.href) ? "page" : undefined}
-              className={`text-sm transition-colors duration-200 ${
-                isActive(link.href) ? "text-electric font-medium" : "text-white/70 hover:text-electric"
-              }`}
+              className="mt-4 inline-flex justify-center rounded-full bg-electric px-5 py-3 text-sm font-semibold text-[#07111c] transition-colors hover:bg-white"
             >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="/contact"
-            className="mt-2 text-center bg-electric text-[#0a1020] font-semibold px-4 py-2 rounded-full text-xs hover:bg-electric/90 transition-colors duration-200"
-          >
-            Book a Consultation
-          </a>
+              Start a project
+            </Link>
+          </div>
         </div>
       )}
     </header>

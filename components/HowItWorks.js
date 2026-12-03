@@ -1,143 +1,97 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Search, Wrench, Zap, Clock } from "lucide-react";
-
-const STEP_ICONS = { search: Search, wrench: Wrench, zap: Zap };
-function StepIcon({ name }) {
-  const Icon = STEP_ICONS[name];
-  return Icon ? <Icon size={18} className="text-electric" /> : null;
-}
+import { ArrowRight, Code2, Compass, Rocket, Workflow } from "lucide-react";
 
 const steps = [
   {
     number: "01",
-    title: "We understand your system requirements",
-    desc: "We start with a consultation and a clear conversation about how your business operates, where the constraints are, and what the solution needs to achieve.",
-    time: "Day 1 ,  Consultation",
-    icon: "search",
+    icon: Compass,
+    title: "Understand the problem",
+    description:
+      "We learn about your users, business goals, existing systems, and constraints before recommending a solution.",
   },
   {
     number: "02",
-    title: "We architect and build your solution",
-    desc: "No templates. We design and develop the platform around your exact workflow, whether that means a management system, a FinTech product, or an enterprise portal.",
-    time: "Week 1–3 ,  Depending on scope",
-    icon: "wrench",
+    icon: Workflow,
+    title: "Shape the right product",
+    description:
+      "Together we define the scope, experience, technical approach, and milestones that make sense for your team.",
   },
   {
     number: "03",
-    title: "We integrate AI and deliver enterprise-grade software",
-    desc: "We embed AI agents and automation layers that handle repetitive work, data processing, reporting, and operational handoffs.",
-    time: "Week 3–4 ,  Launch ready",
-    icon: "zap",
+    icon: Code2,
+    title: "Design, build, validate",
+    description:
+      "We deliver in reviewable increments, test against agreed requirements, and keep decisions visible as the product takes shape.",
+  },
+  {
+    number: "04",
+    icon: Rocket,
+    title: "Launch and evolve",
+    description:
+      "We prepare for release, hand over the knowledge your team needs, and can continue improving the product after launch.",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section className="py-20 bg-[#080e1a] text-white">
-      <div className="max-w-5xl mx-auto px-4">
-
-        {/* Section Header */}
+    <section id="process" className="bg-[#080e1a] px-4 py-24 text-white md:py-28">
+      <div className="mx-auto max-w-7xl">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          transition={{ duration: 0.5 }}
+          className="mb-14 flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
-            How it <span className="text-electric">works</span>
-          </h2>
-          <p className="text-white/50 max-w-xl mx-auto text-base">
-            From the first consultation to delivery, here is what working with our team looks like.
+          <div>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-electric">
+              A clear path from brief to build
+            </p>
+            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+              Good software starts with the right questions.
+            </h2>
+          </div>
+          <p className="max-w-lg text-base leading-7 text-white/55 md:text-lg">
+            The details vary by project. The way we work stays collaborative,
+            transparent, and focused on what the product needs to do.
           </p>
         </motion.div>
 
-        {/* Steps */}
-        <div className="relative grid md:grid-cols-3 gap-6">
-
-          {/* Connecting line ,  desktop only */}
-          <div className="hidden md:block absolute top-10 left-[16%] right-[16%] h-[1px] bg-gradient-to-r from-transparent via-electric/30 to-transparent" />
-
-          {steps.map((step, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map(({ number, icon: Icon, title, description }, index) => (
+            <motion.article
+              key={number}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-              className="bg-[#0d1526] rounded-2xl p-6 border border-white/5 hover:border-electric/20 transition-all duration-300 flex flex-col gap-4 relative"
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              className="relative flex min-h-[17rem] flex-col border-t border-white/15 py-6 sm:pr-5"
             >
-              {/* Step number circle */}
-              <div className="w-10 h-10 rounded-full bg-electric/10 border border-electric/30 flex items-center justify-center text-electric font-bold text-sm">
-                {step.number}
+              <div className="mb-8 flex items-center justify-between">
+                <span className="font-mono text-xs text-electric">{number}</span>
+                <Icon size={20} className="text-electric/80" aria-hidden="true" />
               </div>
-
-              {/* Icon */}
-              <div className="w-9 h-9 rounded-lg bg-electric/10 border border-electric/20 flex items-center justify-center">
-                <StepIcon name={step.icon} />
-              </div>
-
-              {/* Title */}
-              <h3 className="text-lg font-semibold text-white">
-                {step.title}
-              </h3>
-
-              {/* Description */}
-              <p className="text-white/50 text-sm leading-relaxed flex-1">
-                {step.desc}
-              </p>
-
-              {/* Time */}
-              <div className="border-t border-white/5 pt-4">
-                <p className="text-electric/70 text-xs font-medium flex items-center gap-1">
-                  <Clock size={11} className="text-electric/50" /> {step.time}
-                </p>
-              </div>
-            </motion.div>
+              <h3 className="text-lg font-semibold text-white">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-white/50">{description}</p>
+            </motion.article>
           ))}
         </div>
 
-        {/* Process preview image */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.7 }}
-          className="mt-14 rounded-2xl overflow-hidden border border-white/5 shadow-xl"
-        >
-          <img
-            src="/women.jpg"
-            alt="Beelio system dashboard"
-            className="w-full h-56 md:h-72 object-cover"
-          />
-        </motion.div>
-
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="text-center mt-12"
-        >
-          <p className="text-white/40 text-sm mb-4">
-            Ready to see how we would approach your system? Service businesses looking for a
-            7-day website and WhatsApp setup can start with the{" "}
-            <a href="/growth" className="text-electric hover:text-electric/80">
-              Client Growth System
-            </a>
-            .
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-sm leading-6 text-white/50">
+            Have an early brief or an established product? We can start with
+            either.
           </p>
           <a
             href="/contact"
-            className="inline-block bg-electric text-[#0a1020] font-semibold px-8 py-3 rounded-full hover:bg-electric/90 transition-colors duration-200"
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-electric px-6 py-3 text-sm font-semibold text-[#07111c] transition-colors hover:bg-white"
           >
-            Book a Consultation
+            Talk through your brief
+            <ArrowRight size={16} aria-hidden="true" />
           </a>
-        </motion.div>
-
+        </div>
       </div>
     </section>
   );

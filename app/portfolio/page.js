@@ -6,24 +6,22 @@ import Portfolio from '../../components/Portfolio';
 import CTASection from '../../components/CTASection';
 
 export const metadata = pageMetadata({
-  title: 'Case Studies & Portfolio — Software Development Examples',
+  title: 'Software & AI Product Engineering Capabilities',
   description:
-    'Real software systems we built: workflow automation, financial platforms, enterprise dashboards, and operational systems. See our portfolio of completed projects.',
+    'Explore the kinds of custom software products, AI-enabled experiences, and connected systems Beelio can design and build.',
   path: '/portfolio',
   keywords: [
-    'software case studies',
-    'portfolio examples',
-    'custom software examples',
-    'workflow automation examples',
-    'financial platform examples',
+    'software product examples',
+    'custom software capabilities',
+    'AI product engineering',
+    'digital product development',
     'software development portfolio',
-    'completed projects',
   ],
 });
 
 export default function PortfolioPage() {
   return (
-    <main>
+    <>
       <JsonLd
         data={breadcrumbSchema([
           { name: 'Home', href: '/' },
@@ -32,18 +30,24 @@ export default function PortfolioPage() {
       />
       <Header />
 
-      <section className="py-24 bg-[#0a1020] text-white text-center">
-        <h1 className="text-4xl md:text-5xl font-bold">
-          Case Studies and systems
-        </h1>
-        <p className="mt-4 text-white/60 max-w-xl mx-auto">
-          Real products we've built from scratch and the operational problems they solve.
-        </p>
-      </section>
+      <main>
+        <section className="bg-[#080e1a] px-4 pb-8 pt-36 text-center text-white">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-electric">
+            Capabilities
+          </p>
+          <h1 className="mx-auto max-w-4xl text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
+            Products and systems we can help you build.
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/55 md:text-lg">
+            Representative project types across digital products, AI, and
+            connected operations, not client case studies.
+          </p>
+        </section>
 
-      <Portfolio />
-      <CTASection />
+        <Portfolio />
+        <CTASection />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

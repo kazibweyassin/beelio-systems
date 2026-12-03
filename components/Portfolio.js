@@ -1,134 +1,106 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TrendingUp, Clock, Users, Package } from "lucide-react";
+import { ArrowUpRight, Boxes, BrainCircuit, Workflow } from "lucide-react";
 
-const projects = [
+const examples = [
   {
-    img: "/vagaro-Rz9_wnuHyA0-unsplash.jpg",
-    industry: "Operational workflow automation",
-    problem: "Teams lose time when approvals, reporting, and follow-ups are handled manually.",
-    built: "Structured workflow automation, dashboards, and task routing.",
-    result: "Clearer handling, fewer manual errors, and stronger operational visibility.",
-    metric: "Efficiency gain",
-    icon: Clock,
+    number: "01",
+    icon: Boxes,
+    title: "Digital products",
+    description:
+      "Customer platforms, marketplaces, portals, and internal tools designed around the people who use them.",
+    capabilities: ["Product design", "Web & mobile", "APIs"],
   },
   {
-    img: "/carlos-gil-nyYvpVt8OlU-unsplash.jpg",
-    industry: "Financial operations platform",
-    problem: "Finance teams need reliable systems for records, approvals, and status tracking.",
-    built: "A secure operations platform with reporting, workflow controls, and integration points.",
-    result: "Better visibility, fewer bottlenecks, and more predictable delivery.",
-    metric: "Control layer",
-    icon: TrendingUp,
+    number: "02",
+    icon: BrainCircuit,
+    title: "AI-enabled experiences",
+    description:
+      "Useful AI features such as natural-language search, document intelligence, and task assistance, integrated into a real product.",
+    capabilities: ["AI integration", "Knowledge systems", "Evaluation"],
   },
   {
-    img: "/detail-co-MnamLwFl1d8-unsplash.jpg",
-    industry: "Enterprise reporting system",
-    problem: "Leadership teams need consistent reporting across departments and locations.",
-    built: "Centralised dashboards, reporting automation, and system-level audit trails.",
-    result: "Faster reporting cycles and cleaner decision-making.",
-    metric: "Reporting speed",
-    icon: Package,
-  },
-  {
-    img: "/igor-omilaev-gVQLAbGVB6Q-unsplash.jpg",
-    industry: "[FinTech client case study — coming soon]",
-    problem: "A placeholder for a live FinTech implementation and outcome story.",
-    built: "Custom financial infrastructure, AI-assisted workflows, and enterprise controls.",
-    result: "Placeholder for a measurable business outcome once the case study is published.",
-    metric: "Coming soon",
-    icon: Users,
+    number: "03",
+    icon: Workflow,
+    title: "Connected operations",
+    description:
+      "Software that connects data and workflows across teams, tools, and business systems.",
+    capabilities: ["System integrations", "Workflow tools", "Reporting"],
   },
 ];
 
 export default function Portfolio({
-  heading = "Real systems. Real results.",
-  subheading = "Every project we ship solves a real problem. Here's proof.",
+  heading = "Software built around real work.",
+  subheading = "A few of the product challenges our team can help solve.",
 }) {
   return (
-    <section className="py-20 bg-[#0a1020] text-white" id="portfolio">
-      <div className="max-w-5xl mx-auto px-4">
-
-        {/* Section Header */}
+    <section className="bg-[#f3f7fa] px-4 py-24 text-[#101b2b] md:py-28" id="work">
+      <div className="mx-auto max-w-7xl">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          transition={{ duration: 0.5 }}
+          className="mb-12 grid gap-5 md:grid-cols-[.9fr_1.1fr] md:items-end"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
-            {heading}
-          </h2>
-          <p className="text-white/50 max-w-xl mx-auto text-base">
+          <div>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#137d8c]">
+              Areas of work
+            </p>
+            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+              {heading}
+            </h2>
+          </div>
+          <p className="max-w-2xl text-base leading-7 text-[#526172] md:justify-self-end md:text-lg">
             {subheading}
           </p>
         </motion.div>
 
-        {/* Case study cards */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
+        <div className="grid gap-4 md:grid-cols-3">
+          {examples.map(({ number, icon: Icon, title, description, capabilities }, index) => (
+            <motion.article
+              key={number}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-[#0d1526] rounded-2xl overflow-hidden border border-white/5 hover:border-electric/30 transition-all duration-300 flex flex-col"
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              className="flex min-h-[21rem] flex-col rounded-2xl border border-[#dbe4eb] bg-white p-6 shadow-sm sm:p-8"
             >
-              {/* Image + metric overlay */}
-              <div className="relative h-44 overflow-hidden">
-                <img src={project.img} alt={project.industry} className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d1526] via-transparent to-transparent" />
-                <span className="absolute top-3 left-3 bg-electric/90 text-[#0a1020] text-xs font-bold px-3 py-1 rounded-full">{project.industry}</span>
-                <div className="absolute bottom-3 right-3 bg-[#0a1020]/80 backdrop-blur-sm border border-electric/30 rounded-lg px-3 py-1.5 flex items-center gap-2">
-                  <project.icon size={12} className="text-electric" />
-                  <span className="text-electric text-xs font-bold">{project.metric}</span>
-                </div>
+              <div className="mb-12 flex items-center justify-between">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e6f7f8] text-[#137d8c]">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <span className="font-mono text-xs text-[#8a98a6]">{number}</span>
               </div>
-
-              {/* Body */}
-              <div className="p-6 flex flex-col gap-4 flex-1">
-                <div>
-                  <p className="text-white/30 text-xs uppercase tracking-widest mb-1">The Problem</p>
-                  <p className="text-white/70 text-sm leading-relaxed">{project.problem}</p>
-                </div>
-                <div>
-                  <p className="text-white/30 text-xs uppercase tracking-widest mb-1">What We Built</p>
-                  <p className="text-white/70 text-sm leading-relaxed">{project.built}</p>
-                </div>
-                <div className="bg-electric/5 border border-electric/15 rounded-xl px-4 py-3 mt-auto">
-                  <p className="text-white/30 text-xs uppercase tracking-widest mb-1">The Result</p>
-                  <p className="text-electric text-sm font-medium leading-relaxed">{project.result}</p>
-                </div>
-              </div>
-            </motion.div>
+              <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h3>
+              <p className="mt-3 flex-1 text-sm leading-6 text-[#526172]">{description}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {capabilities.map((capability) => (
+                  <li
+                    key={capability}
+                    className="rounded-full bg-[#f3f7fa] px-3 py-1.5 text-xs text-[#526172]"
+                  >
+                    {capability}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="/contact"
+                aria-label={`Discuss a ${title.toLowerCase()} project`}
+                className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#137d8c] transition-colors hover:text-[#101b2b]"
+              >
+                Discuss this capability
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </motion.article>
           ))}
         </div>
 
-        {/* Bottom invite */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="mt-12 text-center bg-[#0d1526] border border-white/5 rounded-2xl p-8"
-        >
-          <p className="text-white font-semibold text-lg mb-2">
-            Your business could be next.
-          </p>
-          <p className="text-white/40 text-sm mb-6">
-            Tell us your problem. We'll tell you what we would build and how we would scope it.
-          </p>
-          <a
-            href="/contact"
-            className="inline-block bg-electric text-[#0a1020] font-semibold px-8 py-3 rounded-full hover:bg-electric/90 transition-colors duration-200"
-          >
-            Book a Consultation
-          </a>
-        </motion.div>
-
+        <p className="mt-6 text-xs leading-5 text-[#71808f]">
+          These are representative project types, not client case studies. We
+          share client work only with permission.
+        </p>
       </div>
     </section>
   );

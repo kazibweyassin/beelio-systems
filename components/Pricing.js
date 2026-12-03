@@ -32,8 +32,8 @@ const tiers = [
   {
     name: "Enterprise",
     price: "Custom quote",
-    note: "Large-scale builds",
-    typical: "For financial platforms, enterprise systems, and multi-team implementations.",
+    note: "Complex product builds",
+    typical: "For complex platforms, system integrations, and multi-team implementations.",
     popular: false,
     features: [
       "Custom architecture and delivery plan",

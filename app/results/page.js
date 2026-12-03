@@ -1,48 +1,38 @@
-import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
-import JsonLd from '@/components/JsonLd';
-import Header from '../../components/Header';
-import Footer from '../../components/Footer';
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import CTASection from "@/components/CTASection";
 
 export const metadata = pageMetadata({
-  title: 'Software Results & Business Outcomes',
+  title: "Measuring Product Outcomes",
   description:
-    'Real business outcomes from software systems we built: operational efficiency, automation gains, reporting improvements, and control layer enhancements.',
-  path: '/results',
+    "How Beelio defines success for custom software and AI product engagements against agreed product goals, not generic promises.",
+  path: "/results",
   keywords: [
-    'software ROI',
-    'business outcomes software',
-    'automation results',
-    'operational efficiency',
-    'software benefits',
-    'system improvements',
-    'digital transformation results',
+    "software product outcomes",
+    "software project success measures",
+    "AI product evaluation",
+    "software development goals",
   ],
 });
 
-const results = [
+const outcomeAreas = [
   {
-    industry: 'Operations workflow transformation',
-    outcome: 'Manual steps reduced, reporting accelerated, and delivery visibility improved across the team.',
+    title: "Product adoption",
+    description:
+      "Are the intended users able to find value and complete the tasks the product was built for?",
   },
   {
-    industry: 'Financial systems improvement',
-    outcome: 'System controls improved, handoffs became more predictable, and operational errors dropped.',
+    title: "Operational fit",
+    description:
+      "Does the software work with the real process, tools, and constraints of the team using it?",
   },
   {
-    industry: 'Enterprise workflow transformation',
-    outcome: 'Leadership gained better visibility across operations, approvals, and reporting.',
+    title: "Technical quality",
+    description:
+      "Can the product be operated, maintained, and extended as requirements change?",
   },
-  {
-    industry: '[FinTech client case study — coming soon]',
-    outcome: 'Placeholder for a published FinTech implementation with measurable business outcomes.',
-  },
-];
-
-const trustedBy = [
-  'Multiple UK salons',
-  'US clinic groups',
-  'EU retailers',
-  'Global spa brands',
 ];
 
 export default function ResultsPage() {
@@ -50,38 +40,47 @@ export default function ResultsPage() {
     <>
       <JsonLd
         data={breadcrumbSchema([
-          { name: 'Home', href: '/' },
-          { name: 'Results', href: '/results' },
+          { name: "Home", href: "/" },
+          { name: "Product outcomes", href: "/results" },
         ])}
       />
       <Header />
-      <main className="min-h-screen bg-[#0a1020] text-white pt-24 pb-24">
-        <div className="max-w-3xl mx-auto px-6">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-center">
-            Results for complex software projects
-          </h1>
-          <p className="text-white/60 text-lg mb-10 text-center max-w-2xl mx-auto">
-            Beelio delivers measurable operational improvements for financial, enterprise, and scaling businesses. Here are anonymized outcomes and a placeholder for a live FinTech case study.
+      <main className="bg-[#080e1a] pt-36 text-white">
+        <section className="mx-auto max-w-7xl px-4 pb-20">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-electric">
+            How we measure success
           </p>
-          <div className="mb-14">
-            {results.map((r, i) => (
-              <div key={i} className="bg-[#0d1526] rounded-2xl p-6 mb-6 border border-white/10">
-                <h3 className="text-lg font-bold text-white mb-2">{r.industry}</h3>
-                <p className="text-white/70 text-base">{r.outcome}</p>
-              </div>
+          <h1 className="max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+            Build for outcomes, not vanity metrics.
+          </h1>
+          <p className="mt-6 max-w-3xl text-base leading-7 text-white/55 md:text-lg">
+            Each product has a different job. We define what success means for
+            your users and team before delivery, then evaluate the work against
+            those goals. We don’t use generic uplift claims as a substitute for
+            evidence.
+          </p>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {outcomeAreas.map((area, index) => (
+              <article
+                key={area.title}
+                className="border-t border-white/15 py-6"
+              >
+                <p className="font-mono text-xs text-electric">
+                  0{index + 1}
+                </p>
+                <h2 className="mt-5 text-xl font-semibold">{area.title}</h2>
+                <p className="mt-3 text-sm leading-6 text-white/50">
+                  {area.description}
+                </p>
+              </article>
             ))}
           </div>
-          <div className="text-center mb-10">
-            <p className="text-white/40 text-sm uppercase tracking-widest mb-2">Trusted by</p>
-            <div className="flex flex-wrap justify-center gap-4">
-              {trustedBy.map((t, i) => (
-                <span key={i} className="bg-white/10 text-white/70 px-4 py-2 rounded-full text-sm font-medium">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+          <p className="mt-5 text-xs leading-5 text-white/35">
+            Client-specific results are shared only with permission and
+            supporting context.
+          </p>
+        </section>
+        <CTASection />
       </main>
       <Footer />
     </>

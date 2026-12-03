@@ -6,22 +6,21 @@ import Footer from '../../components/Footer';
 import Chatbot from '../../components/Chatbot';
 
 export const metadata = pageMetadata({
-  title: 'Contact — Software Development & Consultation',
+  title: 'Contact Beelio | Start a Software Project',
   description:
-    'Get in touch with Beelio Technologies. Book a consultation to discuss your software project, FinTech platform, or automation needs.',
+    'Talk with Beelio about custom software, AI product development, or improving an existing platform.',
   path: '/contact',
   keywords: [
     'contact software developer',
     'software development consultation',
-    'book software consultation',
-    'FinTech development inquiry',
+    'AI product development inquiry',
     'custom software inquiry',
   ],
 });
 
 export default function ContactPage() {
   return (
-    <main>
+    <>
       <JsonLd
         data={breadcrumbSchema([
           { name: 'Home', href: '/' },
@@ -29,18 +28,22 @@ export default function ContactPage() {
         ])}
       />
       <Header />
-      <div className="pt-28 pb-6 bg-[#0a1020] text-center px-4">
-        <p className="text-white/30 text-xs uppercase tracking-widest mb-3">Get In Touch</p>
-        <h1 className="text-4xl md:text-5xl font-bold text-white max-w-2xl mx-auto leading-tight">
-          Discuss your system requirements. <span className="text-electric">We respond promptly.</span>
+      <main>
+      <div className="bg-[#080e1a] px-4 pb-8 pt-36 text-center">
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-electric">Start a conversation</p>
+        <h1 className="mx-auto max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
+          What are you looking to build?
         </h1>
-        <p className="text-white/50 mt-4 max-w-xl mx-auto text-base">
-          Consultation-led, no obligation. We will tell you honestly if we can help and how we would scope the work.
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/55 md:text-lg">
+          Tell us about the product, opportunity, or system you want to improve.
+          We’ll discuss whether Beelio is the right partner and what a sensible
+          next step looks like.
         </p>
       </div>
       <CTASection />
+      </main>
       <Footer />
       <Chatbot />
-    </main>
+    </>
   );
 }
